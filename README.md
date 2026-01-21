@@ -104,8 +104,8 @@ Change the password to a more secure one.
 ```sql
 DROP USER IF EXISTS 'acore'@'localhost';
 DROP USER IF EXISTS 'acore'@'127.0.0.1';
-CREATE USER 'acore'@'localhost' IDENTIFIED BY 'acore';
-CREATE USER 'acore'@'127.0.0.1' IDENTIFIED BY 'acore';
+CREATE USER 'acore'@'localhost' IDENTIFIED BY '<SECUREPASSWORD>';
+CREATE USER 'acore'@'127.0.0.1' IDENTIFIED BY '<SECUREPASSWORD>';
 GRANT ALL PRIVILEGES ON * . * TO 'acore'@'localhost' WITH GRANT OPTION;
 GRANT ALL PRIVILEGES ON * . * TO 'acore'@'127.0.0.1' WITH GRANT OPTION;
 FLUSH PRIVILEGES;
@@ -127,9 +127,9 @@ nano ~/azerothcore-wotlk/env/dist/etc/worldserver.conf
 Find lines that look like the following and make sure they match the details you set in the SQL section above:
 
 ```ini
-LoginDatabaseInfo     = "127.0.0.1;3306;acore;acore;acore_auth"
-WorldDatabaseInfo     = "127.0.0.1;3306;acore;acore;acore_world"
-CharacterDatabaseInfo = "127.0.0.1;3306;acore;acore;acore_characters"
+LoginDatabaseInfo     = "127.0.0.1;3306;acore;<SECUREPASSWORD>;acore_auth"
+WorldDatabaseInfo     = "127.0.0.1;3306;acore;<SECUREPASSWORD>;acore_world"
+CharacterDatabaseInfo = "127.0.0.1;3306;acore;<SECUREPASSWORD>;acore_characters"
 ```
 
 Configuration files for modules are found in:
@@ -147,7 +147,7 @@ Copy them to the above folder on your server if you wish to use them as a templa
 We need to update the SQL Database so we can connect to it:
 
 ```bash
-mysql -u acore -pacore -e "UPDATE acore_auth.realmlist SET address = '<LAN IP>';"
+mysql -u acore -p<SECUREPASSWORD> -e "UPDATE acore_auth.realmlist SET address = '<LAN IP>';"
 ```
 
 ---
