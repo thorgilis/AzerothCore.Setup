@@ -112,6 +112,17 @@ FLUSH PRIVILEGES;
 exit;
 ```
 
+## 💾 6.1 Backup and Restore (For migration)
+Backup all databases in to single file for restoration later.
+```sh
+mysqldump -u acore -p<SECUREPASSWORD> --databases acore_auth acore_characters acore_world acore_playerbots > ac_full_backup.sql
+```
+
+Restore the previously created file to a new server:
+```sh
+mysql -u acore -p<SECUREPASSWORD> < ac_full_backup.sql
+```
+
 ---
 
 ## ⚙️ 7. Configure Server (REQUIRED before first run)
